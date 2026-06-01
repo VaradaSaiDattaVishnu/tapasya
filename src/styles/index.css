@@ -1,0 +1,616 @@
+/* ==========================================================
+   Tapasya -- Design System Stylesheet
+   A trauma-informed personal learning app.
+   Calm. Slow. Optional. Like a warm, quiet library.
+   ========================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------------------
+   1. CSS Custom Properties (Light / Dark)
+   ---------------------------------------------------------- */
+:root {
+  /* --- Light theme (default -- warm paper) --- */
+  --color-canvas:           #FBF9F4;
+  --color-surface:          #F4F0E8;
+  --color-elevated:         #FFFFFF;
+
+  --color-ink-primary:      #1F1B16;
+  --color-ink-secondary:    #5C544A;
+  --color-ink-tertiary:     #8A8174;
+
+  --color-accent-grounded:  #4F7A5A;   /* sage  -- "yes, that's right"                */
+  --color-accent-noticed:   #B89466;   /* amber -- "pause, notice"                    */
+  --color-accent-stilled:   #5B6F8C;   /* slate-blue -- neutral                       */
+  --color-accent-warm:      #A66B5A;   /* terracotta -- sparingly, NEVER for "wrong"  */
+
+  --color-line-soft:        #E5DFD3;
+  --color-focus-ring:       #4F7A5A;
+  --color-focus-ring-alpha: rgba(79, 122, 90, 0.35);
+
+  /* --- Motion --- */
+  --duration-instant:  80ms;
+  --duration-quick:   180ms;
+  --duration-normal:  280ms;
+  --duration-slow:    480ms;
+  --duration-breath: 4000ms;
+
+  --ease-calm:   cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Typography rhythm --- */
+  --reading-measure: 68ch;
+  --body-leading:    1.6;
+}
+
+/* --- Dark theme (evening / trauma work) --- */
+.dark {
+  --color-canvas:           #16140F;
+  --color-surface:          #1F1C16;
+  --color-elevated:         #2A2620;
+
+  --color-ink-primary:      #EFE9DC;
+  --color-ink-secondary:    #B5AC9B;
+  --color-ink-tertiary:     #837B6C;
+
+  --color-accent-grounded:  #82A38B;
+  --color-accent-noticed:   #D4B888;
+  --color-accent-stilled:   #8FA1B8;
+  --color-accent-warm:      #C39080;
+
+  --color-line-soft:        #2F2A22;
+  --color-focus-ring:       #82A38B;
+  --color-focus-ring-alpha: rgba(130, 163, 139, 0.35);
+}
+
+
+/* ----------------------------------------------------------
+   2. Base Styles
+   ---------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.0625rem;            /* 17px -- comfortable reading */
+    line-height: var(--body-leading);
+    color: var(--color-ink-primary);
+    background-color: var(--color-canvas);
+    min-height: 100vh;
+    transition: background-color var(--duration-slow) var(--ease-calm),
+                color var(--duration-slow) var(--ease-calm);
+  }
+
+  /* Reading prose -- lesson body, reflections, explanations */
+  .prose,
+  article,
+  [data-reading] {
+    font-family: 'Source Serif 4', 'Iowan Old Style', serif;
+    max-width: var(--reading-measure);
+    line-height: var(--body-leading);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--color-ink-primary);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: 1.75rem;  font-weight: 600; }
+  h2 { font-size: 1.375rem; font-weight: 600; }
+  h3 { font-size: 1.125rem; font-weight: 500; }
+
+  p {
+    color: var(--color-ink-secondary);
+    margin-bottom: 1em;
+  }
+
+  a {
+    color: var(--color-accent-stilled);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color var(--duration-quick) var(--ease-calm);
+  }
+
+  a:hover {
+    color: var(--color-accent-grounded);
+  }
+
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  code {
+    font-size: 0.875em;
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
+  }
+
+  pre {
+    font-size: 0.875rem;
+    padding: 1.25rem;
+    border-radius: 0.625rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line-soft);
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+  }
+
+  /* Calm selection highlight */
+  ::selection {
+    background-color: rgba(79, 122, 90, 0.18);
+    color: inherit;
+  }
+
+  .dark ::selection {
+    background-color: rgba(130, 163, 139, 0.22);
+  }
+
+  /* Smooth, accessible focus rings */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-canvas),
+                0 0 0 4px var(--color-focus-ring);
+    border-radius: 4px;
+    transition: box-shadow var(--duration-quick) var(--ease-calm);
+  }
+
+  /* Remove focus ring for mouse users */
+  :focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* --- Scrollbar: quiet, unobtrusive --- */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-line-soft);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-ink-tertiary);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-soft) transparent;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   3. Component Styles
+   ---------------------------------------------------------- */
+@layer components {
+
+  /* --- Card: the primary container --- */
+  .card {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 0.875rem;
+    padding: 1.5rem;
+    transition: box-shadow var(--duration-normal) var(--ease-calm),
+                border-color var(--duration-normal) var(--ease-calm);
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 12px -2px rgba(31,27,22,0.06),
+                0 2px 6px -2px rgba(31,27,22,0.04);
+  }
+
+  .card-flat {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 0.875rem;
+    padding: 1.5rem;
+  }
+
+  /* --- Buttons: calm, unhurried --- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0.6875rem 1.25rem;
+    border-radius: 0.625rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--duration-quick) var(--ease-calm),
+                border-color var(--duration-quick) var(--ease-calm),
+                color var(--duration-quick) var(--ease-calm),
+                box-shadow var(--duration-quick) var(--ease-calm);
+  }
+
+  .btn:active {
+    transform: translateY(0.5px);  /* subtle, not bouncy */
+  }
+
+  /* Primary: sage (grounded, affirming) */
+  .btn-primary {
+    background-color: var(--color-accent-grounded);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-accent-grounded), #000 10%);
+  }
+
+  /* Secondary: outlined, quiet */
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-ink-primary);
+    border-color: var(--color-line-soft);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-ink-tertiary);
+  }
+
+  /* Ghost: invisible until hovered */
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink-secondary);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
+  }
+
+  /* --- Feedback states (trauma-informed, never punitive) --- */
+
+  /* Grounded: correct answer -- quiet affirmation */
+  .feedback-grounded {
+    background-color: rgba(79, 122, 90, 0.08);
+    border: 1px solid rgba(79, 122, 90, 0.25);
+    border-radius: 0.625rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .dark .feedback-grounded {
+    background-color: rgba(130, 163, 139, 0.08);
+    border-color: rgba(130, 163, 139, 0.2);
+  }
+
+  /* Noticed: "let's look again" -- never "wrong" */
+  .feedback-noticed {
+    background-color: rgba(184, 148, 102, 0.08);
+    border: 1px solid rgba(184, 148, 102, 0.25);
+    border-radius: 0.625rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .dark .feedback-noticed {
+    background-color: rgba(212, 184, 136, 0.08);
+    border-color: rgba(212, 184, 136, 0.2);
+  }
+
+  /* --- Topic / Lesson card --- */
+  .lesson-card {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 0.875rem;
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow var(--duration-normal) var(--ease-calm),
+                border-color var(--duration-normal) var(--ease-calm),
+                transform var(--duration-normal) var(--ease-settle);
+  }
+
+  .lesson-card:hover {
+    border-color: var(--color-accent-stilled);
+    box-shadow: 0 4px 12px -2px rgba(31,27,22,0.06),
+                0 2px 6px -2px rgba(31,27,22,0.04);
+    transform: translateY(-1px);   /* barely there, not a jump */
+  }
+
+  /* --- Progress: gentle, no urgency --- */
+  .progress-track {
+    height: 4px;
+    background-color: var(--color-surface);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: var(--color-accent-grounded);
+    border-radius: 9999px;
+    transition: width var(--duration-slow) var(--ease-settle);
+  }
+
+  /* --- Badge: quiet, understated --- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-surface);
+    color: var(--color-ink-secondary);
+    border: 1px solid var(--color-line-soft);
+  }
+
+  .badge-grounded {
+    background-color: rgba(79, 122, 90, 0.1);
+    color: var(--color-accent-grounded);
+    border-color: rgba(79, 122, 90, 0.2);
+  }
+
+  .badge-noticed {
+    background-color: rgba(184, 148, 102, 0.1);
+    color: var(--color-accent-noticed);
+    border-color: rgba(184, 148, 102, 0.2);
+  }
+
+  .badge-stilled {
+    background-color: rgba(91, 111, 140, 0.1);
+    color: var(--color-accent-stilled);
+    border-color: rgba(91, 111, 140, 0.2);
+  }
+
+  /* --- Input: calm text fields --- */
+  .input {
+    display: block;
+    width: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9375rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 0.625rem;
+    background-color: var(--color-elevated);
+    color: var(--color-ink-primary);
+    transition: border-color var(--duration-quick) var(--ease-calm),
+                box-shadow var(--duration-quick) var(--ease-calm);
+  }
+
+  .input::placeholder {
+    color: var(--color-ink-tertiary);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-focus-ring);
+    box-shadow: 0 0 0 3px var(--color-focus-ring-alpha);
+  }
+
+  /* --- Divider --- */
+  .divider {
+    height: 1px;
+    background-color: var(--color-line-soft);
+    border: none;
+    margin: 1.5rem 0;
+  }
+
+  /* --- Tooltip (calm, warm) --- */
+  .tooltip {
+    position: absolute;
+    z-index: 50;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-ink-primary);
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px -2px rgba(31,27,22,0.08);
+    pointer-events: none;
+  }
+
+  /* --- Nav item --- */
+  .nav-item {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-secondary);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: color var(--duration-quick) var(--ease-calm),
+                background-color var(--duration-quick) var(--ease-calm);
+  }
+
+  .nav-item:hover {
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface);
+  }
+
+  .nav-item.active {
+    color: var(--color-accent-grounded);
+    background-color: rgba(79, 122, 90, 0.08);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   4. Utility Classes
+   ---------------------------------------------------------- */
+@layer utilities {
+
+  /* Reading column for lesson content */
+  .reading-column {
+    max-width: var(--reading-measure);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Ink color utilities */
+  .text-ink-primary   { color: var(--color-ink-primary); }
+  .text-ink-secondary { color: var(--color-ink-secondary); }
+  .text-ink-tertiary  { color: var(--color-ink-tertiary); }
+
+  /* Background utilities */
+  .bg-canvas   { background-color: var(--color-canvas); }
+  .bg-surface  { background-color: var(--color-surface); }
+  .bg-elevated { background-color: var(--color-elevated); }
+
+  /* Accent text utilities */
+  .text-grounded { color: var(--color-accent-grounded); }
+  .text-noticed  { color: var(--color-accent-noticed); }
+  .text-stilled  { color: var(--color-accent-stilled); }
+  .text-warm     { color: var(--color-accent-warm); }
+
+  /* Transition helpers */
+  .transition-calm {
+    transition-property: all;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--ease-calm);
+  }
+
+  .transition-quick {
+    transition-property: all;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--ease-calm);
+  }
+
+  /* ---------------------------------------------------------
+     Widget alpha-color utilities
+     (CSS variables hold hex values, so Tailwind's /opacity
+      modifier cannot decompose them.  We define the common
+      bg + border alpha patterns the widgets need.)
+     --------------------------------------------------------- */
+
+  /* -- Grounded (sage) backgrounds & borders -- */
+  .bg-grounded-8  { background-color: rgba(79, 122, 90, 0.08); }
+  .bg-grounded-10 { background-color: rgba(79, 122, 90, 0.10); }
+  .bg-grounded-12 { background-color: rgba(79, 122, 90, 0.12); }
+  .bg-grounded-15 { background-color: rgba(79, 122, 90, 0.15); }
+  .bg-grounded-20 { background-color: rgba(79, 122, 90, 0.20); }
+  .border-grounded-20 { border-color: rgba(79, 122, 90, 0.20); }
+  .border-grounded-25 { border-color: rgba(79, 122, 90, 0.25); }
+  .border-grounded-30 { border-color: rgba(79, 122, 90, 0.30); }
+
+  .dark .bg-grounded-8  { background-color: rgba(130, 163, 139, 0.08); }
+  .dark .bg-grounded-10 { background-color: rgba(130, 163, 139, 0.10); }
+  .dark .bg-grounded-12 { background-color: rgba(130, 163, 139, 0.12); }
+  .dark .bg-grounded-15 { background-color: rgba(130, 163, 139, 0.15); }
+  .dark .bg-grounded-20 { background-color: rgba(130, 163, 139, 0.20); }
+  .dark .border-grounded-20 { border-color: rgba(130, 163, 139, 0.20); }
+  .dark .border-grounded-25 { border-color: rgba(130, 163, 139, 0.25); }
+  .dark .border-grounded-30 { border-color: rgba(130, 163, 139, 0.30); }
+
+  /* -- Noticed (amber) backgrounds & borders -- */
+  .bg-noticed-8  { background-color: rgba(184, 148, 102, 0.08); }
+  .bg-noticed-10 { background-color: rgba(184, 148, 102, 0.10); }
+  .bg-noticed-12 { background-color: rgba(184, 148, 102, 0.12); }
+  .bg-noticed-15 { background-color: rgba(184, 148, 102, 0.15); }
+  .bg-noticed-20 { background-color: rgba(184, 148, 102, 0.20); }
+  .border-noticed-20 { border-color: rgba(184, 148, 102, 0.20); }
+  .border-noticed-25 { border-color: rgba(184, 148, 102, 0.25); }
+  .border-noticed-30 { border-color: rgba(184, 148, 102, 0.30); }
+
+  .dark .bg-noticed-8  { background-color: rgba(212, 184, 136, 0.08); }
+  .dark .bg-noticed-10 { background-color: rgba(212, 184, 136, 0.10); }
+  .dark .bg-noticed-12 { background-color: rgba(212, 184, 136, 0.12); }
+  .dark .bg-noticed-15 { background-color: rgba(212, 184, 136, 0.15); }
+  .dark .bg-noticed-20 { background-color: rgba(212, 184, 136, 0.20); }
+  .dark .border-noticed-20 { border-color: rgba(212, 184, 136, 0.20); }
+  .dark .border-noticed-25 { border-color: rgba(212, 184, 136, 0.25); }
+  .dark .border-noticed-30 { border-color: rgba(212, 184, 136, 0.30); }
+
+  /* -- Stilled (slate-blue) backgrounds & borders -- */
+  .bg-stilled-8  { background-color: rgba(91, 111, 140, 0.08); }
+  .bg-stilled-10 { background-color: rgba(91, 111, 140, 0.10); }
+  .bg-stilled-12 { background-color: rgba(91, 111, 140, 0.12); }
+  .bg-stilled-15 { background-color: rgba(91, 111, 140, 0.15); }
+  .bg-stilled-20 { background-color: rgba(91, 111, 140, 0.20); }
+  .border-stilled-20 { border-color: rgba(91, 111, 140, 0.20); }
+  .border-stilled-25 { border-color: rgba(91, 111, 140, 0.25); }
+  .border-stilled-30 { border-color: rgba(91, 111, 140, 0.30); }
+  .border-stilled-40 { border-color: rgba(91, 111, 140, 0.40); }
+
+  .dark .bg-stilled-8  { background-color: rgba(143, 161, 184, 0.08); }
+  .dark .bg-stilled-10 { background-color: rgba(143, 161, 184, 0.10); }
+  .dark .bg-stilled-12 { background-color: rgba(143, 161, 184, 0.12); }
+  .dark .bg-stilled-15 { background-color: rgba(143, 161, 184, 0.15); }
+  .dark .bg-stilled-20 { background-color: rgba(143, 161, 184, 0.20); }
+  .dark .border-stilled-20 { border-color: rgba(143, 161, 184, 0.20); }
+  .dark .border-stilled-25 { border-color: rgba(143, 161, 184, 0.25); }
+  .dark .border-stilled-30 { border-color: rgba(143, 161, 184, 0.30); }
+  .dark .border-stilled-40 { border-color: rgba(143, 161, 184, 0.40); }
+
+  /* -- Warm (terracotta) backgrounds & borders -- */
+  .bg-warm-10 { background-color: rgba(166, 107, 90, 0.10); }
+  .border-warm-30 { border-color: rgba(166, 107, 90, 0.30); }
+
+  .dark .bg-warm-10 { background-color: rgba(195, 144, 128, 0.10); }
+  .dark .border-warm-30 { border-color: rgba(195, 144, 128, 0.30); }
+}
+
+
+/* ----------------------------------------------------------
+   5. Reduced Motion (Respect user preference)
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   6. Print styles
+   ---------------------------------------------------------- */
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+
+  .card,
+  .card-flat,
+  .lesson-card {
+    border: 1px solid #ccc;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .btn,
+  .nav-item,
+  .tooltip {
+    display: none;
+  }
+}
